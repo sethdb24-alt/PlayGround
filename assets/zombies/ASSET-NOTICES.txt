@@ -1,0 +1,11 @@
+DEAD FREQUENCY Zombie Asset Notice
+
+Soldier.glb
+Source: Three.js official example asset
+URL: https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/Soldier.glb
+Download: https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb
+Local file: assets/zombies/soldier.glb
+
+The source asset is a textured, game-resolution animated military humanoid distributed by the Three.js project. It is commonly attributed in the Three.js example ecosystem to Mixamo. Adobe Mixamo assets are royalty-free for incorporation into games under Mixamo licensing, but are not claimed here as CC0 or as public-domain stock assets. The model is integrated into the finished experience and is not being offered as a standalone redistribution pack.
+
+The original Three.js repository and loader infrastructure are MIT licensed; this notice does not grant separate rights to redistribute the character model. If strict commercial redistribution of the character mesh is required, replace this model with a directly licensed horror character pack and update this notice.
