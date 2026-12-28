@@ -35,7 +35,7 @@ run_timed rm -rf "$PROJECT_DIR/dist"
 run_timed mkdir -p "$PROJECT_DIR/dist"
 run_timed cp -a index.html style.css game.js js vendor assets "$PROJECT_DIR/dist/"
 run_timed mkdir -p "$OPENCODE_WEB_DIR"
-run_timed python3 -c 'import json, pathlib, sys; project, directory, output = sys.argv[1:]; pathlib.Path(output).write_text(json.dumps({"project": project, "directory": directory}, separators=(",", ":")) + "\\n")' \
+run_timed python3 -c 'import json, pathlib, sys; project, directory, output = sys.argv[1:]; pathlib.Path(output).write_text(json.dumps({"project": project, "directory": directory}, separators=(",", ":")) + "\n")' \
   "$PROJECT_DIR" "$PROJECT_DIR/dist" "$OPENCODE_WEB_DIR/deployment-output.json"
 
 # Keep the server in the foreground so the controller can supervise its lifecycle.
