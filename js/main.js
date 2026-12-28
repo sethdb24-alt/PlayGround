@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '/vendor/three/three.module.js';
 import {buildEnvironment} from './environment.js';
 import {createControls} from './controls.js';
 import {WeaponSystem,createViewWeapon} from './weapons.js';
@@ -12,7 +12,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'h
 scene.add(new THREE.HemisphereLight(0x9ba99c,0x171719,1.35));const playerLight=new THREE.PointLight(0x8f9e83,1.25,10);playerLight.position.set(0,1.55,0);camera.add(playerLight);
 const env=buildEnvironment(scene),controls=createControls(canvas),audio=new AudioSystem(),weapon=new WeaponSystem(camera,scene,audio),viewWeapon=createViewWeapon(camera);
 const clock=new THREE.Clock(),raycaster=new THREE.Raycaster();
-let started=false,paused=false,dead=false,health=100,credits=500,armor=0,round=1,roundRemaining=0,spawnTimer=0,kills=0,roundKills=0,fireHeld=false,knifeTimer=0;let zombies=[],effects=[];
+let started=false,paused=false,dead=false,health=100,credits=500,armor=0,round=1,roundRemaining=0,spawnTimer=0,kills=0,roundKills=0,fireHeld=false,knifeTimer=0;let zombies=[],effects=[];window.__dfDebug={scene,camera,zombies};
 
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
 function hud(){const hp=$('#health-fill'),fill=Math.max(0,health);hp.style.width=fill+'%';hp.style.background=fill<35?'#b94d3e':'#a8b9a1';$('#health-num').textContent=Math.ceil(fill);$('#armor').innerHTML=armor?'ARMOR<br>'+armor:'NO<br>ARMOR';$('#round').textContent=String(round).padStart(2,'0');$('#enemy-count').textContent=zombies.length+' HOSTILES';$('#ammo-mag').textContent=weapon.mag;$('#ammo-reserve').textContent=weapon.reserve;$('#credits').textContent=credits;$('#weapon-name').textContent=weapon.weapon==='m1911'?'THE LAST WORD':'K-45 CARBINE';$('#weapon-class').textContent=weapon.weapon==='m1911'?'SIDEARM · M1911':'CARBINE · K-45'}
