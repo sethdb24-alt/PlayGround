@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080a0b"><title>DEAD FREQUENCY — Station K-19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"><canvas id="world"></canvas><div class="vignette"></div><div class="scanlines"></div>
+<div id="hud" class="hidden">
+ <div class="topline"><div class="brand"><span class="brand-mark">DF</span><span>DEAD FREQUENCY<small>STATION K-19 · NORTH ATLANTIC</small></span></div><div class="wavebox"><span>NIGHT CYCLE</span><b id="round">01</b><i id="wave-state">INCOMING</i></div><div class="signal"><span>SIGNAL</span><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div><b>89.7</b><small>MHz</small></div></div>
+ <div class="objective"><span class="pulse"></span><span id="objective-text">HOLD THE LINE</span><small id="enemy-count">0 HOSTILES</small></div>
+ <div class="center-ui"><div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div><div id="hitmarker">✕</div><div id="prompt"></div></div>
+ <div class="bottom-ui"><div class="health-panel"><div class="health-symbol">+</div><div class="health-data"><small>VITALS</small><div class="health-track"><i id="health-fill"></i></div><b id="health-num">100</b></div><div class="armor" id="armor">NO<br>ARMOR</div></div><div class="hint">WASD <span>MOVE</span>　 MOUSE <span>AIM</span>　 LMB <span>FIRE</span>　 R <span>RELOAD</span>　 F <span>KNIFE</span></div><div class="weapon-panel"><div class="weapon-name"><small id="weapon-class">SIDEARM · M1911</small><b id="weapon-name">THE LAST WORD</b><span id="weapon-mod">STANDARD ISSUE</span></div><div class="ammo"><b id="ammo-mag">12</b><span>/</span><i id="ammo-reserve">48</i></div><div class="credits"><span>SCRAP</span><b id="credits">500</b><small>¢</small></div></div></div>
+ <div id="toast"></div><div id="damage-flash"></div>
+</div>
+<div id="intro" class="screen"><div class="grain"></div><div class="intro-content"><div class="eyebrow"><span class="live-dot"></span> DISTRESS TRANSMISSION　/　1987.11.03　/　CHANNEL 89.7</div><div class="title-lockup"><div class="title-small">THE DEAD DON'T SLEEP.</div><h1>DEAD<br><span>FREQUENCY</span></h1><div class="title-line"></div></div><div class="intro-bottom"><div class="lore"><span class="label">LAST TRANSMISSION — STATION K-19</span><p>“Something’s answering the signal.<br>It’s coming through the walls.”</p><small>— E. VOSS, NIGHT ENGINEER</small></div><div class="start-side"><button id="start" class="start-button"><span>ENTER THE STATIC</span><b>↗</b></button><div class="start-note">SOLO SURVIVAL <i>·</i> ENDLESS NIGHT</div></div></div><div class="version">K-19 SURVIVAL PROTOCOL <span>BUILD 1.0.87</span><span class="status">SYSTEM READY</span></div></div><div class="intro-art"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-cross">+</div><div class="tower"><div></div></div><div class="art-label">NO CARRIER<br>DETECTED</div><div class="art-coordinate">47° 36' 22.4" N<br>52° 42' 18.1" W</div></div></div>
+<div id="pause" class="screen hidden"><div class="modal"><div class="eyebrow">SIGNAL LOST　/　PAUSED</div><h2>THE NIGHT<br><span>IS WAITING.</span></h2><p>Take a breath. They won't.</p><button id="resume" class="start-button"><span>RETURN TO THE STATIC</span><b>↗</b></button><div class="controls-copy">WASD MOVE　·　MOUSE AIM　·　LMB FIRE　·　R RELOAD<br>F KNIFE　·　E INTERACT / BUY　·　ESC PAUSE</div></div></div>
+<div id="gameover" class="screen hidden"><div class="modal"><div class="eyebrow">CARRIER TERMINATED　/　SIGNAL LOST</div><h2>YOU WENT<br><span>QUIET.</span></h2><p id="run-summary">You survived 0 nights.</p><button id="restart" class="start-button"><span>TRANSMIT AGAIN</span><b>↻</b></button><div class="controls-copy">THE DEAD ALWAYS ANSWER.</div></div></div>
+<div id="mobile-controls" class="hidden"><div id="stick"><div id="stick-knob"></div></div><button id="mobile-fire">FIRE</button><button id="mobile-knife">KNIFE</button><button id="mobile-reload">↻</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body></html>
