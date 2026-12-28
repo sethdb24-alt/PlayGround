@@ -2,7 +2,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import {buildEnvironment} from './environment.js';
 import {createControls} from './controls.js';
 import {WeaponSystem,createViewWeapon} from './weapons.js';
-import {spawnZombie,updateZombies} from './zombies.js';
+import {spawnZombie,updateZombies,updateZombieEffects} from './zombies.js';
 import {AudioSystem} from './audio.js';
 
 const $=s=>document.querySelector(s),canvas=$('#world');
@@ -32,8 +32,8 @@ function updatePlayer(dt){const yaw=controls.yaw();camera.rotation.set(controls.
 
 function update(dt){if(!started||paused||dead)return;updatePlayer(dt);weapon.update(dt);if(fireHeld){const hit=weapon.fire(zombies,raycaster,camera);if(hit){$('#hitmarker').classList.add('show');setTimeout(()=>$('#hitmarker').classList.remove('show'),90)}}
  spawnTimer-=dt;if(roundRemaining>0&&spawnTimer<=0&&zombies.length<8){zombies.push(spawnZombie(scene,camera.position,zombies.length,kills));roundRemaining--;spawnTimer=Math.max(.28,1.05-round*.045)}
- scene.userData.damage=0;updateZombies(zombies,dt,camera.position,scene,env.barricades);if(scene.userData.damage){let dmg=scene.userData.damage;if(armor>0){const absorb=Math.min(armor,dmg);armor-=absorb;dmg-=absorb}health-=dmg;if(dmg>0){audio.hurt();$('#damage-flash').classList.add('show');setTimeout(()=>$('#damage-flash').classList.remove('show'),110)}scene.userData.damage=0}
- for(let i=zombies.length-1;i>=0;i--){if(zombies[i].health<=0){scene.remove(zombies[i].group);zombies.splice(i,1);kills++;roundKills++;credits+=25+round*5;audio.tone(90,.05,'sawtooth',.025,50)}}
+ scene.userData.damage=0;updateZombies(zombies,dt,camera.position,scene,env.barricades);updateZombieEffects(scene,dt);if(scene.userData.damage){let dmg=scene.userData.damage;if(armor>0){const absorb=Math.min(armor,dmg);armor-=absorb;dmg-=absorb}health-=dmg;if(dmg>0){audio.hurt();$('#damage-flash').classList.add('show');setTimeout(()=>$('#damage-flash').classList.remove('show'),110)}scene.userData.damage=0}
+ for(let i=zombies.length-1;i>=0;i--){const z=zombies[i];if(z.health<=0&&!z.dying){z.dying=true;z.corpseTime=2.8;if(z.model){z.model.mixer.stopAllAction();z.model.collapseTime=0}z.group.rotation.z=(z.index%2?-.18:.18)}if(z.dying){z.corpseTime-=dt;if(z.model){z.model.collapseTime+=dt;z.group.rotation.x=Math.min(1.25,z.model.collapseTime*.72);z.group.position.y=Math.max(-.72,z.group.position.y-z.model.collapseTime*.19)}}if(z.dying&&z.corpseTime<=0){scene.remove(z.group);zombies.splice(i,1);kills++;roundKills++;credits+=25+round*5;audio.tone(90,.05,'sawtooth',.025,50)}}
  let nearest=null,best=2.2;for(const b of env.buyables){const d=Math.hypot(camera.position.x-b.x,camera.position.z-b.z);if(d<best){nearest=b;best=d}}$('#prompt').textContent=nearest?'[ E ] '+nearest.name+'  '+nearest.cost+'¢':'';
  if(roundRemaining<=0&&zombies.length===0){round++;credits+=250;startRound()}
  if(health<=0){dead=true;document.exitPointerLock?.();$('#run-summary').textContent=`You survived ${round-1} nights. ${kills} hosts eliminated.`;$('#gameover').classList.remove('hidden');$('#hud').classList.add('hidden')}
