@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '/vendor/three/three.module.js';
 import {ZombieModelLibrary,playZombieClip} from './zombie-model.js';
 
 export const zombieModels=new ZombieModelLibrary();
